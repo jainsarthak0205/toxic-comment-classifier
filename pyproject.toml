@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toxic-comment-classifier"
+version = "0.1.0"
+description = "Multi-label toxic comment classification (toxic / obscene / threat / insult / identity_hate) with TF-IDF + OvR logistic regression, per-label F1-tuned thresholds, a FastAPI service, and a Dockerfile."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Sarthak Jain" }]
+keywords = ["toxicity", "multi-label", "text-classification", "fastapi"]
+dependencies = [
+    "scikit-learn>=1.3",
+    "numpy>=1.24",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "httpx>=0.27"]
+
+[project.scripts]
+toxic-classifier = "toxic_classifier.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["toxic_classifier*"]
+exclude = ["tests*", "scripts*"]
+
+[tool.setuptools.package-data]
+"toxic_classifier.data" = ["*.tsv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
